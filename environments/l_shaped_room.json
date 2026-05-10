@@ -1,0 +1,7 @@
+{
+  "name": "l_shaped_room",
+  "boundary": [[0,0],[4,0],[4,2],[2,2],[2,4],[0,4],[0,0]],
+  "obstacles": [],
+  "robot_start": [0.25, 0.25],
+  "robot_start_heading": 0.0
+}

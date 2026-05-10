@@ -1,0 +1,7 @@
+{
+  "name": "simple_room",
+  "boundary": [[0,0],[3,0],[3,2],[0,2],[0,0]],
+  "obstacles": [],
+  "robot_start": [0.25, 0.25],
+  "robot_start_heading": 0.0
+}
