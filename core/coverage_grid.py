@@ -1,11 +1,12 @@
-from __future__ import annotations
 import math
 import numpy as np
+from __future__ import annotations
+from core.environment import Environment
 from shapely.geometry import Point
 
-from core.environment import Environment
-
-
+# Defines the CoverageGrid class which maintains a grid representation of the environment for tracking
+# which areas have been covered by the robot. It provides methods to mark cells as covered based on the
+# robot's footprint and to calculate coverage metrics.
 class CoverageGrid:
     def __init__(self, environment: Environment, resolution: float):
         self.resolution = resolution
@@ -14,7 +15,6 @@ class CoverageGrid:
 
         self.cols = math.ceil((self.xmax - self.xmin) / resolution)
         self.rows = math.ceil((self.ymax - self.ymin) / resolution)
-
         self.grid = np.zeros((self.rows, self.cols), dtype=bool)
 
         # Pre-compute which cells are inside the free space
@@ -28,20 +28,20 @@ class CoverageGrid:
 
         self.cleanable_count = int(self.cleanable_mask.sum())
 
+    # Convert cell indices to world coordinates (cell center)
     def _cell_centre(self, col: int, row: int) -> tuple[float, float]:
         x = self.xmin + (col + 0.5) * self.resolution
         y = self.ymin + (row + 0.5) * self.resolution
         return x, y
 
+    # Convert world coordinates to cell indices
     def world_to_cell(self, x: float, y: float) -> tuple[int, int]:
         col = int((x - self.xmin) / self.resolution)
         row = int((y - self.ymin) / self.resolution)
         return col, row
 
-    def mark_robot_footprint(
-        self, x: float, y: float, radius: float
-    ) -> list[tuple[int, int]]:
-        """Marks cleanable cells within robot circle. Returns newly cleaned cells."""
+    # Marks cleanable cells within robot circle. Returns newly cleaned cells.
+    def mark_robot_footprint(self, x: float, y: float, radius: float) -> list[tuple[int, int]]:
         r_cells = math.ceil(radius / self.resolution)
         col_c, row_c = self.world_to_cell(x, y)
         new_cells: list[tuple[int, int]] = []
@@ -64,8 +64,8 @@ class CoverageGrid:
                         new_cells.append((col, row))
         return new_cells
 
+    # Returns all cleanable cells currently under the robot footprint.
     def dirty_cells(self, x: float, y: float, radius: float) -> list[tuple[int, int]]:
-        """Returns all cleanable cells currently under the robot footprint."""
         r_cells = math.ceil(radius / self.resolution)
         col_c, row_c = self.world_to_cell(x, y)
         cells: list[tuple[int, int]] = []
@@ -84,6 +84,7 @@ class CoverageGrid:
                     cells.append((col, row))
         return cells
 
+    # Calculate the fraction of cleanable cells that have been covered.
     def coverage_fraction(self) -> float:
         if self.cleanable_count == 0:
             return 0.0

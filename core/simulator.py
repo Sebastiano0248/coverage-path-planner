@@ -1,16 +1,14 @@
-from __future__ import annotations
 import time
+from __future__ import annotations
+from algorithms.base import AlgorithmDone
 from dataclasses import dataclass
-from pathlib import Path
-
 from core.environment import Environment
 from core.robot import Robot
 from core.coverage_grid import CoverageGrid
 from core.collision import check_collision
-
+from pathlib import Path
 
 VERSION = "1.0"
-
 
 @dataclass
 class SimulationResult:
@@ -19,7 +17,7 @@ class SimulationResult:
     elapsed_world_time: float
     output_path: str
 
-
+# Simulator class to run the simulation loop and record results
 class Simulator:
     def __init__(
         self,
@@ -37,9 +35,8 @@ class Simulator:
         self.dt = dt
         self.max_steps = max_steps
 
+    # Main simulation loop
     def run(self, output_path: str) -> SimulationResult:
-        from algorithms.base import AlgorithmDone
-
         env = self.environment
         robot = self.robot
         grid = self.grid
@@ -72,7 +69,7 @@ class Simulator:
                 algo.on_collision(state, grid, env)
             else:
                 robot.commit(proposed)
-                new_cells = grid.mark_robot_footprint(
+                new_cells += grid.mark_robot_footprint(
                     robot.state.x, robot.state.y, robot.radius
                 )
 

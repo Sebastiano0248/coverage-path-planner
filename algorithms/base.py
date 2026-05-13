@@ -1,6 +1,5 @@
 from __future__ import annotations
 from abc import ABC, abstractmethod
-
 from core.robot import RobotState
 from core.coverage_grid import CoverageGrid
 from core.environment import Environment

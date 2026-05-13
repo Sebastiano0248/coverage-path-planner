@@ -1,11 +1,10 @@
-from __future__ import annotations
 import math
-from shapely.geometry import LineString, Point
-
+from __future__ import annotations
 from algorithms.base import BaseAlgorithm, AlgorithmDone
 from core.environment import Environment
 from core.robot import RobotState
 from core.coverage_grid import CoverageGrid
+from shapely.geometry import LineString, Point
 
 
 class BoustrophedonAlgorithm(BaseAlgorithm):
